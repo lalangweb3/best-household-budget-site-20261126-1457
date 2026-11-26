@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DompetKu — Anggaran Rumah Tangga</title>
+<meta name="description" content="DompetKu membantu keluarga Indonesia mengatur anggaran bulanan: kalkulator anggaran, pelacak pengeluaran, dan tujuan tabungan. Semua data tersimpan di perangkatmu.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#beranda" aria-label="DompetKu — Beranda">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30"><rect x="2" y="7" width="28" height="19" rx="4" fill="#0e7c66"/><rect x="2" y="7" width="28" height="6" rx="3" fill="#0a5c4c"/><circle cx="23" cy="19" r="3.2" fill="#fbbf24"/><rect x="20.5" y="17.6" width="5" height="2.8" rx="1.4" fill="#0e7c66"/><path d="M7 12.5h6" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-name">Dompet<span class="brand-accent">Ku</span></span>
+      <span class="brand-tag">Anggaran Rumah Tangga</span>
+    </a>
+    <div class="top-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Ganti tema gelap atau terang">
+        <span class="sun" aria-hidden="true">☀️</span><span class="moon" aria-hidden="true">🌙</span><span id="themeLabel">Gelap</span>
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="mainnav" id="mainNav" aria-label="Navigasi utama">
+      <a href="#beranda" data-nav="beranda">Beranda</a>
+      <a href="#kalkulator" data-nav="kalkulator">Kalkulator</a>
+      <a href="#pelacak" data-nav="pelacak">Pelacak</a>
+      <a href="#tujuan" data-nav="tujuan">Tujuan</a>
+      <a href="#simulasi" data-nav="simulasi">Simulasi</a>
+      <a href="#tips" data-nav="tips">Tips</a>
+      <a href="#tentang" data-nav="tentang">Tentang</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ BERANDA ============ -->
+  <section class="page" id="page-beranda" aria-label="Beranda">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">November 2026 &middot; Keluarga Pratama &middot; Jakarta</p>
+        <h1>Anggaran bulan ini, <span class="hl">terkendali.</span></h1>
+        <p class="lede">Pemasukan Rp 8.000.000, belanja terencana Rp 6.000.000, dan sisa Rp 2.000.000 untuk ditabung. Semua angka di halaman ini sama dengan yang kamu atur di Kalkulator dan catat di Pelacak.</p>
+      </div>
+      <div class="health" id="healthCard" role="status">
+        <p class="health-label">Kesehatan Anggaran</p>
+        <p class="health-value" id="healthValue">Sehat</p>
+        <p class="health-note" id="healthNote">Tabungan 25% dari pemasukan — di atas patokan 20%.</p>
+        <div class="meter"><span id="healthMeter" style="width:25%"></span></div>
+        <p class="health-sub">Batang di atas = porsi pemasukan yang ditabung.</p>
+      </div>
+    </div>
+
+    <div class="cards">
+      <article class="stat-card">
+        <p class="stat-label">Pemasukan</p>
+        <p class="stat-value" id="sumIncome">Rp 8.000.000</p>
+        <p class="stat-sub">Gaji + usaha sampingan</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">Anggaran Belanja</p>
+        <p class="stat-value" id="sumBudget">Rp 6.000.000</p>
+        <p class="stat-sub">75% dari pemasukan</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">Terlacak Bulan Ini</p>
+        <p class="stat-value" id="sumSpent">Rp 3.460.000</p>
+        <p class="stat-sub" id="sumSpentSub">58% dari anggaran belanja</p>
+      </article>
+      <article class="stat-card highlight">
+        <p class="stat-label">Sisa untuk Ditabung</p>
+        <p class="stat-value" id="sumSave">Rp 2.000.000</p>
+        <p class="stat-sub" id="sumSaveSub">25% dari pemasukan</p>
+      </article>
+    </div>
+
+    <div class="score-row">
+      <article class="score-card" aria-label="Skor hemat bulanan">
+        <div class="score-ring">
+          <svg width="104" height="104" viewBox="0 0 104 104" aria-hidden="true">
+            <circle cx="52" cy="52" r="44" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="10"/>
+            <circle id="scoreArc" cx="52" cy="52" r="44" fill="none" stroke="#fbbf24" stroke-width="10" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="276.5"/>
+          </svg>
+          <div class="score-num"><b id="scoreNum">0</b><span>/ 100</span></div>
+        </div>
+        <div class="score-info">
+          <h2>Skor Hemat Bulan Ini</h2>
+          <p id="scoreText">Dihitung dari tabungan, kepatuhan anggaran, dan konsistensi mencatat.</p>
+        </div>
+      </article>
+      <article class="panel" style="margin-bottom:0">
+        <div class="panel-head"><h2>Lencana</h2><p>Terbuka otomatis dari datamu.</p></div>
+        <div class="badges" id="badgeList"></div>
+      </article>
+    </div>
+
+    <article class="panel">
+      <div class="panel-head">
+        <h2>Wawasan Otomatis</h2>
+        <p>Dihitung langsung dari anggaran dan catatanmu — bukan teks statis.</p>
+      </div>
+      <ul class="insight-list" id="insightList"></ul>
+    </article>
+
+    <div class="grid-2">
+      <article class="panel">
+        <div class="panel-head">
+          <h2>Pembagian Anggaran</h2>
+          <p>Donat ini memakai angka yang sama dengan Kalkulator.</p>
+        </div>
+        <div class="donut-wrap">
+          <canvas id="chartDonut" width="260" height="260" aria-label="Grafik donat pembagian anggaran per kategori"></canvas>
+          <div class="donut-center"><span id="donutTotal">Rp 6,0 jt</span><small>total belanja</small></div>
+        </div>
+        <ul class="legend" id="donutLegend"></ul>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h2>Anggaran vs Terlacak</h2>
+          <p>Batang hijau = anggaran, batang kuning = yang sudah tercatat di Pelacak.</p>
+        </div>
+        <canvas id="chartCompare" width="520" height="300" aria-label="Grafik batang anggaran dibanding pengeluaran terlacak per kategori"></canvas>
+        <p class="panel-foot" id="compareFoot">Sisa anggaran belanja: Rp 2.540.000.</p>
+      </article>
+    </div>
+
+    <article class="panel">
+      <div class="panel-head">
+        <h2>Rincian per Kategori</h2>
+        <p>Anggaran, yang terlacak, dan sisanya — semuanya konsisten dengan Kalkulator dan Pelacak.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="tbl" id="categoryTable">
+          <thead><tr><th>Kategori</th><th>Anggaran</th><th>Terlacak</th><th>Sisa</th><th>Pakai</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </article>
+
+    <div class="quick">
+      <a class="btn primary" href="#kalkulator">Ubah Anggaran</a>
+      <a class="btn" href="#pelacak">Catat Pengeluaran</a>
+      <a class="btn" href="#tujuan">Lihat Tujuan Tabungan</a>
+    </div>
+  </section>
+
+  <!-- ============ KALKULATOR ============ -->
+  <section class="page" id="page-kalkulator" aria-label="Kalkulator Anggaran" hidden>
+    <div class="page-head">
+      <h1>Kalkulator Anggaran</h1>
+      <p>Isi pemasukan dan pengeluaran per kategori. Sisa, persentase tabungan, dan grafik langsung berubah — dan otomatis tersimpan, jadi Beranda ikut memakai angka yang sama.</p>
+    </div>
+
+    <div class="grid-2">
+      <article class="panel">
+        <div class="panel-head"><h2>Pemasukan &amp; Pengeluaran</h2></div>
+        <form id="budgetForm" autocomplete="off">
+          <label class="field">
+            <span>Pemasukan bulanan (Rp)</span>
+            <input type="text" inputmode="numeric" id="inIncome" value="8000000">
+          </label>
+          <div id="budgetInputs"></div>
+          <div class="form-actions">
+            <button type="button" class="btn primary" id="btnSaveBudget">Simpan Anggaran</button>
+            <button type="button" class="btn ghost" id="btnResetBudget">Kembalikan ke Contoh</button>
+          </div>
+          <p class="form-note" id="budgetSavedNote" aria-live="polite"></p>
+        </form>
+      </article>
+
+      <div>
+        <article class="panel result">
+          <div class="panel-head"><h2>Hasil Perhitungan</h2></div>
+          <dl class="result-list">
+            <div><dt>Total pemasukan</dt><dd id="calcIncome">Rp 8.000.000</dd></div>
+            <div><dt>Total pengeluaran</dt><dd id="calcExpense">Rp 6.000.000</dd></div>
+            <div><dt>Sisa (untuk ditabung)</dt><dd id="calcRemain" class="good">Rp 2.000.000</dd></div>
+            <div><dt>Porsi tabungan</dt><dd id="calcSavePct">25%</dd></div>
+            <div class="stack"><dt>Patokan 50/30/20</dt><dd id="calcRule">Kebutuhan 58% &middot; Keinginan 18% &middot; Tabungan 25%</dd></div>
+          </dl>
+          <p class="verdict" id="calcVerdict">Anggaranmu sehat. Tabungan 25% sudah di atas patokan 20% — pertahankan.</p>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head"><h2>Pengeluaran per Kategori</h2><p>Batang memakai angka yang sama dengan kolom input di samping.</p></div>
+          <canvas id="chartBudget" width="520" height="280" aria-label="Grafik batang pengeluaran per kategori"></canvas>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PELACAK ============ -->
+  <section class="page" id="page-pelacak" aria-label="Pelacak Pengeluaran" hidden>
+    <div class="page-head">
+      <h1>Pelacak Pengeluaran</h1>
+      <p>Catat setiap pengeluaran. Data tersimpan di perangkatmu (localStorage) dan tidak hilang saat halaman di-refresh. Total per kategori di bawah memakai anggaran yang sama dengan Beranda dan Kalkulator.</p>
+    </div>
+
+    <div class="grid-2">
+      <article class="panel">
+        <div class="panel-head"><h2>Tambah Pengeluaran</h2></div>
+        <form id="expenseForm" autocomplete="off">
+          <label class="field"><span>Nama pengeluaran</span>
+            <input type="text" id="exName" placeholder="cth. Belanja mingguan di pasar" maxlength="60" required>
+          </label>
+          <label class="field"><span>Kategori</span>
+            <select id="exCat"></select>
+          </label>
+          <label class="field"><span>Jumlah (Rp)</span>
+            <input type="text" inputmode="numeric" id="exAmount" placeholder="cth. 150000" required>
+          </label>
+          <label class="field"><span>Tanggal</span>
+            <input type="date" id="exDate" value="2026-11-26">
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn primary">Tambah Pengeluaran</button>
+          </div>
+          <p class="form-note" id="expenseNote" aria-live="polite"></p>
+        </form>
+
+        <div class="panel-head" style="margin-top:22px"><h2>Filter</h2></div>
+        <label class="field"><span>Tampilkan kategori</span>
+          <select id="exFilter"></select>
+        </label>
+        <p class="panel-foot">Total yang ditampilkan: <strong id="filterTotal">Rp 3.460.000</strong></p>
+      </article>
+
+      <div>
+        <article class="panel">
+          <div class="panel-head"><h2>Pengeluaran per Kategori</h2><p>Batang ini dihitung dari catatan di bawah.</p></div>
+          <canvas id="chartTracker" width="520" height="280" aria-label="Grafik batang pengeluaran terlacak per kategori"></canvas>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head"><h2>Semua Catatan</h2><p id="expenseCount">14 catatan &middot; total Rp 3.460.000</p></div>
+          <ul class="expense-list" id="expenseList"></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TUJUAN TABUNGAN ============ -->
+  <section class="page" id="page-tujuan" aria-label="Tujuan Tabungan" hidden>
+    <div class="page-head">
+      <h1>Tujuan Tabungan</h1>
+      <p>Buat target, sisihkan sedikit demi sedikit, dan lihat progresnya. Sisa anggaran bulan ini (Rp 2.000.000) bisa kamu alokasikan ke tujuan-tujuan ini. Data tersimpan di perangkatmu.</p>
+    </div>
+
+    <div class="grid-2">
+      <article class="panel">
+        <div class="panel-head"><h2>Buat Tujuan Baru</h2></div>
+        <form id="goalForm" autocomplete="off">
+          <label class="field"><span>Nama tujuan</span>
+            <input type="text" id="goalName" placeholder="cth. Dana darurat" maxlength="50" required>
+          </label>
+          <label class="field"><span>Target (Rp)</span>
+            <input type="text" inputmode="numeric" id="goalTarget" placeholder="cth. 10000000" required>
+          </label>
+          <label class="field"><span>Sudah terkumpul (Rp)</span>
+            <input type="text" inputmode="numeric" id="goalSaved" placeholder="cth. 4000000" value="0">
+          </label>
+          <label class="field"><span>Target selesai</span>
+            <input type="date" id="goalDate" value="2027-06-30">
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn primary">Simpan Tujuan</button>
+          </div>
+          <p class="form-note" id="goalNote" aria-live="polite"></p>
+        </form>
+      </article>
+
+      <div id="goalList" class="goal-list"></div>
+    </div>
+
+    <article class="panel">
+      <div class="chal-head">
+        <div>
+          <h2>Tantangan Hemat 30 Hari</h2>
+          <p style="margin:0">Satu aksi hemat kecil setiap hari. Ketuk hari yang sudah kamu selesaikan — 7 hari berturut-turut membuka lencana “Hemat 7 Hari”.</p>
+        </div>
+        <span class="streak" id="streakLabel">🔥 Streak 0 hari</span>
+      </div>
+      <div class="chal-grid" id="chalGrid"></div>
+      <div class="chal-bar"><span id="chalBar" style="width:0%"></span></div>
+      <p class="panel-foot" id="chalFoot">0 dari 30 hari selesai.</p>
+    </article>
+  </section>
+
+  <!-- ============ SIMULASI MASA DEPAN ============ -->
+  <section class="page" id="page-simulasi" aria-label="Simulasi Masa Depan" hidden>
+    <div class="page-head">
+      <h1>Simulasi Masa Depan</h1>
+      <p>Berapa tabunganmu kalau kebiasaan hari ini dipertahankan? Proyeksi ini memakai sisa anggaranmu sekarang sebagai setoran bulanan, dengan bunga deposito sebagai imbal hasil. Ubah angkanya dan lihat masa depanmu berubah.</p>
+    </div>
+
+    <article class="panel">
+      <div class="sim-controls">
+        <label class="field"><span>Setoran tiap bulan (Rp)</span>
+          <input type="text" inputmode="numeric" id="simMonthly" value="2000000">
+        </label>
+        <div>
+          <span class="field" style="margin-bottom:6px;display:block"><span style="font-weight:600;font-size:.9rem">Imbal hasil per tahun</span></span>
+          <div class="sim-rate" id="simRate" role="group" aria-label="Pilih imbal hasil per tahun">
+            <button type="button" class="chip" data-rate="0">0% (celengan)</button>
+            <button type="button" class="chip" data-rate="3">3%</button>
+            <button type="button" class="chip active" data-rate="5">5% (deposito)</button>
+            <button type="button" class="chip" data-rate="8">8% (reksa dana)</button>
+          </div>
+        </div>
+      </div>
+      <div class="sim-results">
+        <div class="sim-box"><span>1 Tahun</span><b id="sim1y">Rp 24,6 jt</b></div>
+        <div class="sim-box"><span>5 Tahun</span><b id="sim5y">Rp 136,0 jt</b></div>
+        <div class="sim-box big"><span>10 Tahun</span><b id="sim10y">Rp 310,6 jt</b></div>
+      </div>
+      <canvas id="chartSim" width="520" height="260" aria-label="Grafik batang proyeksi tabungan 1, 5, dan 10 tahun"></canvas>
+      <p class="sim-note" id="simNote">Dengan setoran Rp 2.000.000/bulan dan imbal hasil 5%/tahun, dalam 10 tahun tabunganmu mencapai Rp 310,6 jt — Rp 70,6 jt di antaranya adalah bunga.</p>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head"><h2>Kenapa ini penting?</h2></div>
+      <p>Selisih kecil tiap bulan menjadi besar dalam jangka panjang. Menambah setoran Rp 500.000/bulan (dari Rp 2.000.000 menjadi Rp 2.500.000) menambah hasil 10 tahun sekitar <strong>Rp 77,6 jt</strong> dengan imbal hasil yang sama. Kebiasaan hari ini menentukan kebebasan finansialmu nanti.</p>
+    </article>
+  </section>
+
+  <!-- ============ TIPS HEMAT ============ -->
+  <section class="page" id="page-tips" aria-label="Tips Hemat" hidden>
+    <div class="page-head">
+      <h1>Tips Hemat</h1>
+      <p>Cara praktis menghemat di setiap kategori — dengan perkiraan penghematan per bulan. Pilih kategori untuk memfilter.</p>
+    </div>
+    <div class="chip-row" id="tipChips" role="group" aria-label="Filter tips berdasarkan kategori"></div>
+    <div class="tips-grid" id="tipsGrid"></div>
+  </section>
+
+  <!-- ============ TENTANG ============ -->
+  <section class="page" id="page-tentang" aria-label="Tentang" hidden>
+    <div class="page-head">
+      <h1>Tentang DompetKu</h1>
+      <p>DompetKu dibuat untuk keluarga Indonesia yang ingin anggarannya jelas tanpa ribet: pemasukan, belanja, dan tabungan terlihat dalam satu halaman.</p>
+    </div>
+    <div class="grid-2">
+      <article class="panel">
+        <div class="panel-head"><h2>Cara Pakai</h2></div>
+        <ol class="steps">
+          <li><strong>Buka Kalkulator</strong> — isi pemasukan dan pengeluaran per kategori, lalu simpan. Angka ini jadi anggaran bulanmu.</li>
+          <li><strong>Catat di Pelacak</strong> — setiap kali belanja, tambah catatan. Total per kategori langsung dibandingkan dengan anggaranmu.</li>
+          <li><strong>Buat Tujuan</strong> — tentukan target tabungan (dana darurat, pendidikan, liburan) dan pantau progresnya.</li>
+          <li><strong>Cek Beranda</strong> — ringkasan, grafik, dan kesehatan anggaranmu selalu memakai angka yang sama.</li>
+        </ol>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><h2>Patokan 50 / 30 / 20</h2></div>
+        <p>Patokan sederhana yang dipakai banyak keluarga: <strong>50%</strong> pemasukan untuk kebutuhan (makan, transport, listrik, pendidikan, kesehatan), <strong>30%</strong> untuk keinginan (hiburan, makan di luar, belanja), dan <strong>20%</strong> untuk tabungan. Contoh di situs ini: kebutuhan sekitar 58%, keinginan sekitar 18%, tabungan 25% — tabungannya sudah di atas patokan.</p>
+        <div class="panel-head" style="margin-top:18px"><h2>Privasi</h2></div>
+        <p>Semua data — anggaran, catatan pengeluaran, dan tujuan tabungan — tersimpan <strong>hanya di perangkatmu</strong> (localStorage peramban). Tidak ada akun, tidak ada server, dan tidak ada data yang dikirim ke mana pun. Hapus data peramban berarti menghapus datamu di situs ini.</p>
+        <p class="panel-foot">DompetKu &middot; contoh keluarga: pemasukan Rp 8.000.000/bulan &middot; dibuat November 2026.</p>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<nav class="bottomnav" aria-label="Navigasi bawah">
+  <a href="#beranda" data-nav="beranda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Beranda</a>
+  <a href="#kalkulator" data-nav="kalkulator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg>Kalkulator</a>
+  <a href="#pelacak" data-nav="pelacak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Pelacak</a>
+  <a href="#tujuan" data-nav="tujuan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>Tujuan</a>
+  <a href="#simulasi" data-nav="simulasi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20h18"/><path d="M6 20v-6M11 20V9M16 20v-9M21 20V5"/></svg>Simulasi</a>
+</nav>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p><strong>DompetKu</strong> — Anggaran Rumah Tangga. Data tersimpan hanya di perangkatmu.</p>
+    <nav aria-label="Navigasi bawah">
+      <a href="#beranda">Beranda</a>
+      <a href="#kalkulator">Kalkulator</a>
+      <a href="#pelacak">Pelacak</a>
+      <a href="#tujuan">Tujuan</a>
+      <a href="#simulasi">Simulasi</a>
+      <a href="#tips">Tips Hemat</a>
+      <a href="#tentang">Tentang</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
